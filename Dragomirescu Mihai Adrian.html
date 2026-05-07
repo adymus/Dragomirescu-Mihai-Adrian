@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dragomirescu Mihai Adrian – QA Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0b0e13;
+      --surface: #12161e;
+      --surface2: #1a1f2b;
+      --accent: #00e5a0;
+      --accent2: #0090ff;
+      --accent3: #ff6a3d;
+      --text: #e8ecf3;
+      --muted: #7a8498;
+      --border: #1f2737;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 2.5rem;
+      background: rgba(11,14,19,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: .85rem;
+      color: var(--accent);
+      letter-spacing: .08em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-size: .85rem; letter-spacing: .05em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 7rem 2.5rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      max-width: 1100px; margin: 0 auto;
+      width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(0,229,160,.08);
+      border: 1px solid rgba(0,229,160,.25);
+      color: var(--accent);
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem; letter-spacing: .1em;
+      padding: .35rem .9rem; border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge::before { content: '●'; font-size: .55rem; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      line-height: 1.08;
+      letter-spacing: -.02em;
+      margin-bottom: 1.5rem;
+    }
+    h1 span { color: var(--accent); font-style: italic; }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .75rem 1.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: .88rem; font-weight: 500;
+      letter-spacing: .03em;
+      transition: all .2s;
+      cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--accent); color: #000;
+    }
+    .btn-primary:hover { background: #00ffb3; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* hero right: stats card */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex; flex-direction: column; gap: 1.5rem;
+      align-self: center;
+      animation: floatIn .8s ease both .2s;
+    }
+    @keyframes floatIn { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+    .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .stat-box {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+    .stat-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 2rem;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: .3rem;
+    }
+    .stat-label { font-size: .75rem; color: var(--muted); letter-spacing: .05em; }
+    .contact-list { display: flex; flex-direction: column; gap: .75rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: .75rem;
+      color: var(--muted); font-size: .85rem;
+    }
+    .contact-item a { color: var(--accent2); text-decoration: none; }
+    .contact-item a:hover { text-decoration: underline; }
+    .contact-icon {
+      width: 32px; height: 32px;
+      background: var(--surface2);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem; flex-shrink: 0;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2.5rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem; letter-spacing: .15em;
+      color: var(--accent); text-transform: uppercase;
+      margin-bottom: .75rem;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      margin-bottom: 3rem;
+      line-height: 1.15;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--surface); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .skill-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color .2s, transform .2s;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .skill-card-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .skill-card-title {
+      font-weight: 600; font-size: .95rem;
+      margin-bottom: .5rem;
+    }
+    .skill-card-desc { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .85rem; }
+    .tag {
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem; letter-spacing: .04em;
+      padding: .2rem .55rem; border-radius: 4px;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--bg); }
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 140px 1px 1fr;
+      gap: 0 2rem;
+      position: relative;
+    }
+    .timeline-date {
+      text-align: right;
+      padding-top: .2rem;
+    }
+    .timeline-date-range {
+      font-family: 'DM Mono', monospace;
+      font-size: .75rem; color: var(--accent);
+      line-height: 1.3;
+    }
+    .timeline-date-company {
+      font-size: .75rem; color: var(--muted);
+      margin-top: .2rem;
+    }
+    .timeline-line {
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .timeline-dot {
+      width: 10px; height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+      outline: 2px solid var(--accent);
+      flex-shrink: 0;
+      margin-top: .35rem;
+    }
+    .timeline-line-bar {
+      width: 1px; flex: 1;
+      background: var(--border);
+      min-height: 2rem;
+    }
+    .timeline-item:last-child .timeline-line-bar { display: none; }
+    .timeline-content {
+      padding-bottom: 3rem;
+      padding-top: 0;
+    }
+    .timeline-role {
+      font-weight: 600; font-size: 1.05rem;
+      margin-bottom: .25rem;
+    }
+    .timeline-company-tag {
+      display: inline-flex; align-items: center;
+      background: rgba(0,144,255,.1);
+      border: 1px solid rgba(0,144,255,.25);
+      color: var(--accent2);
+      font-size: .72rem; padding: .15rem .55rem;
+      border-radius: 4px; margin-bottom: 1rem;
+      font-family: 'DM Mono', monospace;
+    }
+    .timeline-list {
+      list-style: none;
+      display: flex; flex-direction: column; gap: .5rem;
+    }
+    .timeline-list li {
+      font-size: .87rem; color: var(--muted);
+      padding-left: 1rem;
+      position: relative; line-height: 1.55;
+    }
+    .timeline-list li::before {
+      content: '→';
+      position: absolute; left: 0;
+      color: var(--accent); font-size: .75rem;
+    }
+    .tools-strip {
+      display: flex; flex-wrap: wrap; gap: .4rem;
+      margin-top: 1rem;
+    }
+    .tool-tag {
+      background: rgba(0,229,160,.07);
+      border: 1px solid rgba(0,229,160,.2);
+      color: var(--accent);
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem; padding: .2rem .6rem;
+      border-radius: 4px;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--surface); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.25rem;
+    }
+    .project-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      display: flex; flex-direction: column;
+      gap: 1rem;
+      transition: border-color .2s, transform .2s;
+    }
+    .project-card:hover { border-color: var(--accent3); transform: translateY(-4px); }
+    .project-industry {
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem; letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent3);
+    }
+    .project-title { font-weight: 600; font-size: 1rem; line-height: 1.3; }
+    .project-desc { font-size: .83rem; color: var(--muted); line-height: 1.65; flex: 1; }
+    .project-meta {
+      display: flex; flex-wrap: wrap; gap: .4rem;
+      padding-top: .5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--bg); }
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      position: relative; overflow: hidden;
+    }
+    .edu-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+    .edu-degree { font-weight: 600; font-size: .95rem; margin-bottom: .3rem; }
+    .edu-school { font-size: .82rem; color: var(--muted); margin-bottom: .75rem; }
+    .edu-year {
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem; color: var(--accent);
+      margin-bottom: .5rem;
+    }
+    .edu-grade {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: rgba(0,229,160,.08);
+      border: 1px solid rgba(0,229,160,.2);
+      color: var(--accent);
+      font-family: 'DM Mono', monospace;
+      font-size: .75rem; padding: .2rem .65rem; border-radius: 4px;
+    }
+
+    /* ── OUTSIDE WORK ── */
+    #about { background: var(--surface); }
+    .hobbies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .hobby-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+      transition: border-color .2s, transform .2s;
+    }
+    .hobby-card:hover { border-color: var(--accent2); transform: translateY(-3px); }
+    .hobby-icon { font-size: 1.8rem; margin-bottom: .5rem; }
+    .hobby-label { font-size: .8rem; color: var(--muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 2rem 2.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: .8rem;
+      font-family: 'DM Mono', monospace;
+    }
+
+    /* ── BG DECORATION ── */
+    .bg-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      opacity: .18;
+    }
+    .glow-1 { width: 500px; height: 500px; background: var(--accent); top: -120px; right: -100px; }
+    .glow-2 { width: 350px; height: 350px; background: var(--accent2); bottom: -80px; left: 0; }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0; transform: translateY(20px);
+      animation: floatIn .6s ease forwards;
+    }
+    .fade-in:nth-child(1) { animation-delay: .05s; }
+    .fade-in:nth-child(2) { animation-delay: .15s; }
+    .fade-in:nth-child(3) { animation-delay: .25s; }
+    .fade-in:nth-child(4) { animation-delay: .35s; }
+    .fade-in:nth-child(5) { animation-delay: .45s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { gap: 1rem; }
+      section { padding: 3.5rem 1.25rem; }
+      .timeline-item { grid-template-columns: 100px 1px 1fr; gap: 0 1rem; }
+      .timeline-date { display: none; }
+      .timeline-item { grid-template-columns: 1px 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">DMA // QA Engineer</span>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+  <div class="hero-grid">
+    <div class="fade-in">
+      <div class="hero-badge">Available for opportunities</div>
+      <h1>Dragomirescu<br/><span>Mihai Adrian</span></h1>
+      <p class="hero-desc">
+        QA Engineer with strong hands-on experience in manual and end-to-end testing across UI, API, and backend layers. Skilled in functional, regression, exploratory, and integration testing. Currently building expertise in test automation with C# & Playwright.
+      </p>
+      <div class="hero-cta">
+        <a href="mailto:m.dragomirescu@icloud.com" class="btn btn-primary">✉ Contact me</a>
+        <a href="https://www.linkedin.com/in/dragomirescu-mihai-a5120a168/" target="_blank" class="btn btn-outline">↗ LinkedIn</a>
+      </div>
+    </div>
+    <div class="hero-card fade-in">
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-num">7+</div>
+          <div class="stat-label">Years experience</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">5</div>
+          <div class="stat-label">Industries</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">9.50</div>
+          <div class="stat-label">Bachelor's grade</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Major projects</div>
+        </div>
+      </div>
+      <div class="contact-list">
+        <div class="contact-item">
+          <div class="contact-icon">✉</div>
+          <a href="mailto:m.dragomirescu@icloud.com">m.dragomirescu@icloud.com</a>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <span>+40 760 167 317</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🔗</div>
+          <a href="https://www.linkedin.com/in/dragomirescu-mihai-a5120a168/" target="_blank">LinkedIn Profile</a>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <span>Târgu Jiu, Romania</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Expertise</div>
+    <h2 class="section-title">Areas of Specialization</h2>
+    <div class="skills-grid">
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon" style="background:rgba(0,229,160,.1)">🧪</div>
+        <div class="skill-card-title">Manual Testing</div>
+        <div class="skill-card-desc">Functional, regression, exploratory and integration testing of web-based applications across all layers.</div>
+        <div class="tag-row">
+          <span class="tag">Functional</span>
+          <span class="tag">Regression</span>
+          <span class="tag">Exploratory</span>
+          <span class="tag">Integration</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon" style="background:rgba(0,144,255,.1)">🔌</div>
+        <div class="skill-card-title">API Testing</div>
+        <div class="skill-card-desc">REST API validation, integration testing and error handling using Postman and Swagger.</div>
+        <div class="tag-row">
+          <span class="tag">Postman</span>
+          <span class="tag">Swagger</span>
+          <span class="tag">REST</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon" style="background:rgba(255,106,61,.1)">🗄️</div>
+        <div class="skill-card-title">Backend & Data Testing</div>
+        <div class="skill-card-desc">SQL queries, data validation and business logic verification at the data layer using Microsoft SQL.</div>
+        <div class="tag-row">
+          <span class="tag">Microsoft SQL</span>
+          <span class="tag">Data Validation</span>
+          <span class="tag">Backend</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon" style="background:rgba(170,120,255,.1)">⚙️</div>
+        <div class="skill-card-title">Automation (Learning)</div>
+        <div class="skill-card-desc">Building automation skills with C# and Playwright. Automating manual test cases and maintaining test suites.</div>
+        <div class="tag-row">
+          <span class="tag">C#</span>
+          <span class="tag">Playwright</span>
+          <span class="tag">Visual Studio Code</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon" style="background:rgba(0,229,160,.1)">🏃</div>
+        <div class="skill-card-title">Agile & Collaboration</div>
+        <div class="skill-card-desc">Active participant in sprint ceremonies, risk assessments, estimations, demos and mentoring team members.</div>
+        <div class="tag-row">
+          <span class="tag">Agile</span>
+          <span class="tag">Scrum</span>
+          <span class="tag">Azure DevOps</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon" style="background:rgba(0,144,255,.1)">🎨</div>
+        <div class="skill-card-title">UI & Design Testing</div>
+        <div class="skill-card-desc">Visual and design testing including pixel accuracy, colors, spacing and usability risk identification using Figma.</div>
+        <div class="tag-row">
+          <span class="tag">Figma</span>
+          <span class="tag">UI Testing</span>
+          <span class="tag">Usability</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Career</div>
+    <h2 class="section-title">Work Experience</h2>
+    <div class="timeline">
+
+      <!-- Cognizant Sr -->
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <div class="timeline-date-range">2023 –<br/>Present</div>
+          <div class="timeline-date-company">Cognizant</div>
+        </div>
+        <div class="timeline-line">
+          <div class="timeline-dot"></div>
+          <div class="timeline-line-bar"></div>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-role">Test Analyst</div>
+          <div class="timeline-company-tag">Cognizant</div>
+          <ul class="timeline-list">
+            <li>Independently delivered high-complexity testing tasks for web-based applications, ensuring end-to-end quality across UI, API and backend layers.</li>
+            <li>Performed design and visual testing, validating UI components against design guidelines including pixel accuracy, colors and spacing.</li>
+            <li>Conducted advanced API testing using Postman and Swagger, validating integrations and error handling.</li>
+            <li>Utilized Microsoft SQL for queries, backend validations and verifications of business logic at data level.</li>
+            <li>Contributed to root cause analysis sessions, mentoring teammates, conducting demos and estimation sessions.</li>
+            <li>Started automation ramp-up using C# fundamentals and Playwright in Visual Studio Code.</li>
+          </ul>
+          <div class="tools-strip">
+            <span class="tool-tag">Postman</span>
+            <span class="tool-tag">Swagger</span>
+            <span class="tool-tag">Microsoft SQL</span>
+            <span class="tool-tag">Azure DevOps</span>
+            <span class="tool-tag">Figma</span>
+            <span class="tool-tag">VS Code</span>
+            <span class="tool-tag">C#</span>
+            <span class="tool-tag">Playwright</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cognizant Jr -->
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <div class="timeline-date-range">2019 –<br/>2023</div>
+          <div class="timeline-date-company">Cognizant</div>
+        </div>
+        <div class="timeline-line">
+          <div class="timeline-dot"></div>
+          <div class="timeline-line-bar"></div>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-role">Junior QA Engineer</div>
+          <div class="timeline-company-tag">Cognizant</div>
+          <ul class="timeline-list">
+            <li>Performed manual testing for web-based software applications, ensuring functionality and usability across UI and backend layers.</li>
+            <li>Collaborated with developers and project owners to clarify requirements and acceptance criteria.</li>
+            <li>Wrote and executed test cases, identified defects, and tracked issues through their lifecycle.</li>
+            <li>Performed API testing using Postman and Swagger to validate endpoints and responses.</li>
+            <li>Conducted backend testing including SQL queries and data validation to ensure data accuracy and integrity.</li>
+          </ul>
+          <div class="tools-strip">
+            <span class="tool-tag">Postman</span>
+            <span class="tool-tag">Swagger</span>
+            <span class="tool-tag">Microsoft SQL</span>
+            <span class="tool-tag">Azure DevOps</span>
+            <span class="tool-tag">Azure Storage Explorer</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Other company -->
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <div class="timeline-date-range">2017 –<br/>2019</div>
+          <div class="timeline-date-company">Other company</div>
+        </div>
+        <div class="timeline-line">
+          <div class="timeline-dot"></div>
+          <div class="timeline-line-bar"></div>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-role">Junior QA Engineer</div>
+          <div class="timeline-company-tag">Previous Employer</div>
+          <ul class="timeline-list">
+            <li>Performed manual testing for web-based software applications, ensuring functionality and usability.</li>
+            <li>Collaborated with developers and project owners to clarify requirements and acceptance criteria.</li>
+            <li>Wrote and executed test cases, identified defects, and tracked issues through their lifecycle.</li>
+            <li>Tested both web applications and games.</li>
+          </ul>
+          <div class="tools-strip">
+            <span class="tool-tag">Jira</span>
+            <span class="tool-tag">Azure DevOps</span>
+            <span class="tool-tag">TestRail</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">Portfolio</div>
+    <h2 class="section-title">Selected Project Experience</h2>
+    <div class="projects-grid">
+
+      <div class="project-card fade-in">
+        <div class="project-industry">🚗 Automotive</div>
+        <div class="project-title">VAST Online – Business Management Platform</div>
+        <div class="project-desc">Business management platform for the automotive industry with integrated POS, eCommerce, inventory, warehouse and tire management. Supports real-time visibility, order processing, data analytics and service operations. Also contributed to automation using C# and Playwright.</div>
+        <div class="project-meta">
+          <span class="tag">Manual</span><span class="tag">Regression</span><span class="tag">API</span><span class="tag">SQL</span><span class="tag">Playwright</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-industry">🏥 Healthcare</div>
+        <div class="project-title">Inventory Management & Ordering System</div>
+        <div class="project-desc">Internal Amazon-style platform for global medical item procurement and inventory management. Supports product browsing, real-time stock tracking, pricing, payment processing and centralized inventory control across multiple locations.</div>
+        <div class="project-meta">
+          <span class="tag">Manual</span><span class="tag">Integration</span><span class="tag">API</span><span class="tag">SQL</span><span class="tag">Azure DevOps</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-industry">⚡ Energy</div>
+        <div class="project-title">Billing, Payment & Account Management</div>
+        <div class="project-desc">Web application for an energy/gas company. Clients can record readings, generate bills, change energy plans, request support and manage documents uploaded to cloud storage. Focused on document management and business flow validation.</div>
+        <div class="project-meta">
+          <span class="tag">Manual</span><span class="tag">Exploratory</span><span class="tag">API</span><span class="tag">SQL</span><span class="tag">Jira</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-industry">📊 Accounting</div>
+        <div class="project-title">Document & Expense Tracking Platform</div>
+        <div class="project-desc">Web application for uploading and managing accounting documents and expense tracking. Supports large file uploads (travel receipts, financial reports), expense categorisation and secure cloud storage associated with clients and expense types.</div>
+        <div class="project-meta">
+          <span class="tag">Manual</span><span class="tag">Regression</span><span class="tag">API</span><span class="tag">SQL</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-industry">🎓 Education</div>
+        <div class="project-title">Learning Management System</div>
+        <div class="project-desc">Education platform where teachers can create and upload tests, quizzes and assignments, and manage course content. Students can complete homework, take tests and track their learning progress in a centralized environment.</div>
+        <div class="project-meta">
+          <span class="tag">Manual</span><span class="tag">Integration</span><span class="tag">API</span><span class="tag">Jira</span><span class="tag">Zephyr</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label">Academic Background</div>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-year">2021 – 2025</div>
+        <div class="edu-degree">Bachelor's Degree – Automation & Applied Computer Science</div>
+        <div class="edu-school">University „Constantin Brâncuşi" of Târgu Jiu</div>
+        <span class="edu-grade">⭐ Grade: 9.50 / 10</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2009 – 2013</div>
+        <div class="edu-degree">High School Diploma</div>
+        <div class="edu-school">Colegiul Național „Tudor Vladimirescu", Târgu Jiu</div>
+        <span class="edu-grade">⭐ Grade: 9.12 / 10</span>
+      </div>
+    </div>
+
+    <div style="margin-top:2.5rem;">
+      <div class="section-label">Languages</div>
+      <div style="display:flex;gap:1rem;margin-top:.75rem;flex-wrap:wrap;">
+        <div class="edu-card" style="flex:1;min-width:180px;">
+          <div class="edu-degree">🇬🇧 English</div>
+          <div class="edu-school" style="margin-top:.25rem;">Professional working proficiency</div>
+        </div>
+        <div class="edu-card" style="flex:1;min-width:180px;">
+          <div class="edu-degree">🇷🇴 Romanian</div>
+          <div class="edu-school" style="margin-top:.25rem;">Native language</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / OUTSIDE WORK -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">Personal</div>
+    <h2 class="section-title">Outside of Work</h2>
+    <p style="color:var(--muted);max-width:640px;margin-bottom:2.5rem;line-height:1.75;font-size:.95rem;">
+      A creative person who enjoys hands-on and outdoor hobbies that keep both the mind and body active. Many of these interests directly reinforce professional skills like attention to detail, analytical thinking and exploring systems from a user's perspective.
+    </p>
+    <div class="hobbies-grid">
+      <div class="hobby-card">
+        <div class="hobby-icon">🧱</div>
+        <div class="hobby-label">LEGO Building</div>
+      </div>
+      <div class="hobby-card">
+        <div class="hobby-icon">🥾</div>
+        <div class="hobby-label">Hiking</div>
+      </div>
+      <div class="hobby-card">
+        <div class="hobby-icon">🗺️</div>
+        <div class="hobby-label">Discovering new places</div>
+      </div>
+      <div class="hobby-card">
+        <div class="hobby-icon">🏂</div>
+        <div class="hobby-label">Snowboarding</div>
+      </div>
+      <div class="hobby-card">
+        <div class="hobby-icon">🤿</div>
+        <div class="hobby-label">Scuba Diving</div>
+      </div>
+      <div class="hobby-card">
+        <div class="hobby-icon">🎮</div>
+        <div class="hobby-label">Video Games</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Dragomirescu Mihai Adrian &nbsp;·&nbsp; QA Engineer &nbsp;·&nbsp; <a href="mailto:m.dragomirescu@icloud.com" style="color:var(--accent);text-decoration:none;">m.dragomirescu@icloud.com</a></p>
+</footer>
+
+</body>
+</html>
